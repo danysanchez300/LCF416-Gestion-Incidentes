@@ -26,12 +26,13 @@
 - [x] Documentar las correcciones realizadas.
 
 ### 4. Git y GitHub
-- [x] Crear rama feature/clase13-integracion-final.
-- [x] Registrar los cambios mediante un commit.
+- [x] Crear la rama `feature/pruebas-documentacion`.
+- [x] Registrar los cambios mediante dos commits significativos.
 - [x] Publicar la rama en GitHub.
-- [x] Crear Pull Request de Clase 13 (#4).
-- [x] Incluir resumen e instrucciones de ejecución.
-- [x] Mantener el Pull Request abierto para revisión.
+- [x] Mantener los cambios de Clase 13 en la rama correspondiente.
+- [ ] Crear el Pull Request de Clase 13 desde `feature/pruebas-documentacion`.
+- [ ] Verificar que el Pull Request tenga como rama base `feature/requisitos-ciclo-vida`.
+- [ ] Mantener el Pull Request abierto para revisión, sin realizar merge.
 
 ### 5. Revisión de entrega
 - [x] Revisar que no existan datos personales reales.
