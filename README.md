@@ -18,21 +18,23 @@ No se requieren dependencias externas para ejecutar las pruebas automatizadas ac
 
 ## 3. Preparación y ejecución
 
-Desde la carpeta principal del proyecto:
+El proyecto puede ejecutarse desde la carpeta principal del repositorio, donde se encuentran los directorios `src/` y `tests/`.
 
-### Ejecutar el programa
+Si se utiliza el paquete de entrega de Clase 13, primero se debe ingresar a la carpeta `02_codigo_y_tests/`, que contiene el código fuente y las pruebas.
+
+### 3.1 Ejecutar el programa
 
 ```bash
 python -m src.main
 ```
 
-### Ejecutar las pruebas automatizadas
+### 3.2 Ejecutar las pruebas automatizadas
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-El comando descubre y ejecuta las pruebas ubicadas en la carpeta `tests`.
+El comando descubre y ejecuta las pruebas automatizadas ubicadas en la carpeta `tests/`.
 
 ## 4. Conceptos de Programación Orientada a Objetos
 
@@ -94,6 +96,8 @@ Esta funcionalidad:
 
 ### 5.4 Pruebas de Clase 11
 
+Desde la carpeta principal del repositorio o desde `02_codigo_y_tests/` en el paquete de entrega, ejecutar:
+
 ```bash
 python -m src.modelos.pruebas_priorizacion
 python -m src.modelos.pruebas_clase11
@@ -115,13 +119,19 @@ Se trabajaron los siguientes casos:
 
 También se reprodujeron dos defectos intencionales y se elaboró una versión corregida para comprobar las reparaciones mediante pruebas de regresión.
 
-### Ejecución de pruebas
+### 6.1 Ejecución de pruebas
+
+Desde la carpeta principal del repositorio o desde `02_codigo_y_tests/` en el paquete de entrega, ejecutar:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-## 7. Estructura del proyecto
+Se ejecutaron satisfactoriamente ocho pruebas automatizadas.
+
+## 7. Estructura del repositorio
+
+La estructura principal del repositorio de GitHub es la siguiente:
 
 ```text
 LCF416-Gestion-Incidentes/
@@ -152,11 +162,46 @@ LCF416-Gestion-Incidentes/
 ├── tests/
 │   └── test_incidentes.py
 │
-├── README.md
-└── CHANGELOG.md
+├── .gitignore
+├── CHANGELOG.md
+├── CHECKLIST_FINAL.md
+├── incidentes.csv
+├── incidentes_priorizados.csv
+├── incidentes_vacio.csv
+└── README.md
 ```
 
-## 8. Datos de simulación y seguridad
+## 8. Organización de la entrega de Clase 13
+
+Para la entrega académica, los archivos se organizan de acuerdo con la estructura solicitada:
+
+```text
+Sanchez_Daniel_Clase13/
+│
+├── 01_casos_de_prueba.pdf
+│
+├── 02_codigo_y_tests/
+│   ├── docs/
+│   ├── src/
+│   ├── tests/
+│   ├── incidentes.csv
+│   ├── incidentes_priorizados.csv
+│   ├── incidentes_vacio.csv
+│   └── .gitignore
+│
+├── 03_reporte_defectos.pdf
+│
+├── 04_documentacion/
+│   ├── README.md
+│   ├── CHANGELOG.md
+│   └── CHECKLIST_FINAL.md
+│
+├── 05_ejecucion_pruebas.pdf
+│
+└── 06_enlace_pull_request.txt
+```
+
+## 9. Datos de simulación y seguridad
 
 El proyecto utiliza exclusivamente usuarios e incidentes ficticios.
 
@@ -164,13 +209,13 @@ Para ejemplos de redes se puede utilizar `192.0.2.0/24`, bloque reservado para d
 
 No se utilizan datos de incidentes reales, contraseñas ni información personal auténtica.
 
-## 9. Control de versiones
+## 10. Control de versiones
 
 El proyecto utiliza Git y GitHub para registrar los cambios del desarrollo.
 
 Las modificaciones se organizan mediante ramas de trabajo y se preparan para revisión mediante Pull Requests.
 
-## 10. Comprobaciones realizadas
+## 11. Comprobaciones realizadas
 
 - Asociación entre `Usuario` e `Incidente`.
 - Agregación entre `GestorIncidentes` e `Incidente`.
@@ -180,4 +225,4 @@ Las modificaciones se organizan mediante ramas de trabajo y se preparan para rev
 - Exclusión de incidentes cerrados.
 - Conservación de la lista original.
 - Exportación CSV con registros y sin registros.
-- Pruebas automatizadas con `unittest`.
+- Ejecución de ocho pruebas automatizadas con `unittest`.
