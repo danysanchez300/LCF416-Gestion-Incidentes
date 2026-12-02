@@ -61,9 +61,18 @@ class GestorIncidentes:
         # Envía una notificación utilizando el servicio recibido.
         notificador.enviar(incidente)
 
-    
+
     # Método que devuelve los incidentes abiertos ordenados por prioridad.
     def pendientes_priorizados(self):
+        """
+        Devuelve los incidentes abiertos ordenados por gravedad.
+
+        Excluye los incidentes cerrados y conserva el orden
+        de registro cuando dos incidentes tienen la misma gravedad.
+
+        Returns:
+            list: Nueva lista de incidentes abiertos priorizados.
+        """
 
         # Define el orden de prioridad de las gravedades.
         prioridad = {
@@ -81,7 +90,6 @@ class GestorIncidentes:
         ]
 
         # Ordena la lista nueva sin modificar la colección original.
-        # sorted() conserva el orden de registro cuando hay empates.
         return sorted(
             abiertos,
             key=lambda incidente: prioridad[incidente.gravedad]
