@@ -44,9 +44,21 @@ class ExportadorCSV:
         # Devolvemos la lista sin modificar los incidentes originales.
         return filas
 
-
     # Exporta los incidentes a un archivo CSV.
     def exportar(self, incidentes, destino):
+        """
+        Exporta una lista de incidentes a un archivo CSV.
+
+        Escribe los encabezados aunque la lista esté vacía
+        y guarda los registros utilizando codificación UTF-8.
+
+        Args:
+            incidentes (list): Lista de incidentes que se exportarán.
+            destino (str o Path): Ruta donde se guardará el archivo.
+
+        Returns:
+            Path: Ruta del archivo CSV generado.
+        """
 
         # Convierte los incidentes en filas de diccionarios.
         filas = self.construir_filas(incidentes)
